@@ -1,0 +1,53 @@
+spec_version: 1
+name: email_triage_env
+type: standard
+runtime: docker
+app: server.app:app
+port: 7860
+
+title: "Email Triage OpenEnv"
+description: >
+  A real-world email triage and prioritization environment where an AI agent
+  reads an inbox, classifies urgency, assigns labels, drafts replies, and
+  manages actions — modeling the daily knowledge-worker task of inbox zero.
+version: "1.0.0"
+author: Saumya Raj
+tags:
+  - openenv
+  - email
+  - triage
+  - nlp
+  - productivity
+  - real-world
+
+endpoints:
+  reset: /reset
+  step: /step
+  state: /state
+  health: /health
+  tasks: /tasks
+
+environment_variables:
+  API_BASE_URL:
+    description: "The API endpoint for the LLM (e.g. https://router.huggingface.co/v1)"
+    default: "https://router.huggingface.co/v1"
+  MODEL_NAME:
+    description: "The model identifier to use for inference"
+    default: "Qwen/Qwen2.5-72B-Instruct"
+  HF_TOKEN:
+    description: "Your Hugging Face / API key for LLM calls"
+    required: true
+
+tasks:
+  - name: triage_easy
+    description: Classify 5 emails by urgency and label them correctly.
+    difficulty: easy
+    max_steps: 10
+  - name: triage_medium
+    description: Triage 10 emails, apply labels, flag items, detect spam/phishing.
+    difficulty: medium
+    max_steps: 20
+  - name: triage_hard
+    description: Full inbox management over 15 emails including reply drafting, phishing detection, and newsletter unsubscribes.
+    difficulty: hard
+    max_steps: 40
